@@ -20,15 +20,15 @@ if ($_SERVER['REQUEST_METHOD'] === "POST" && isset($_POST['ubah'])) {
     $foto_lama = isset($_POST['foto_lama']) ? ($_POST['foto_lama']) : 'no-image.svg';
 
     if (empty($kode_paket)) {
-        $errors[] = "Kode paket tidak boleh kosong."
+        $errors[] = "Kode paket tidak boleh kosong.";
     }
     if (empty($nama_buket)) {
-        $errors[] = "Nama buket tidak boleh kosong."
+        $errors[] = "Nama buket tidak boleh kosong.";
     }
     if ($harga_raw === "" || !ctype_digit($harga_raw) || (int) $harga_raw <= 0) {
         $errors[] = "Harga harus berupa angka lebih dari 0.";
     }
-    if ($stok_raw === || !ctype_digit($harga_raw)) {
+    if ($stok_raw === "" || !ctype_digit($harga_raw)) {
         $errors[] = "Stok harus berupa angka (minimal 0).";
     }
 
