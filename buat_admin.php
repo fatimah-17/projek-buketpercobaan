@@ -23,7 +23,7 @@ if ($sudah_ada) {
     mysqli_stmt_bind_param($stmt_ins, "sss", $username, $hash, $nama_lengkap);
 
     if (mysqli_stmt_execute($stmt_ins)) {
-        $pesan = "Akun admin berhasil dibuat! Segera HAPUS file buat_admin.php demi keamanan.";
+        $pesan = "Akun admin berhasil dibuat!";
     } else {
         $pesan = "Gagal membuat akun: " . mysqli_stmt_error($stmt_ins);
     }
