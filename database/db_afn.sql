@@ -8,9 +8,6 @@ CREATE TABLE admin (
     nama_lengkap VARCHAR(100) NOT NULL
 );
 
--- Akun default -> username: admin | password: password
-INSERT INTO admin (username, password, nama_lengkap) VALUES 
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator AFN');
 
 CREATE TABLE produk (
     id_produk INT AUTO_INCREMENT PRIMARY KEY,
