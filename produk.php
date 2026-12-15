@@ -53,7 +53,7 @@ include 'includes/header.php';
                         </td>
                         <td><strong><?= htmlspecialchars($row['kode_paket']); ?></strong></td>
                        <td><strong><?= htmlspecialchars($row['nama_buket']); ?></strong></td> 
-                       <td><?= rupiah($row['harga']): ?></td>
+                       <td><?= rupiah($row['harga']); ?></td>
                        <td><?= (int)$row['stok']; ?></td>
                        <td>
                         <a href="ubah_prooduk.php?id=<?= (int)$row['id_produk']; ?>" class="btn btn-warning btn-sm">Ubah</a>
@@ -69,6 +69,7 @@ include 'includes/header.php';
                 <tr>
                     <td colspan="7" class="text-center text-sub">Belum ada data paket buket.</td>
                 </tr>
+            <?php endif; ?>
             </tbody>
         </table>
     </div>
