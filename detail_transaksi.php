@@ -9,7 +9,7 @@ $items     = [];
 if ($id_raw !== '' && ctype_digit($id_raw)) {
     $id_transaksi = (int) $id_raw;
 
-    $stmt_h = mysqli_prepare($conn, "SELECT * FROM transaksi WHERE id_transaksi = ?");
+    $stmt_h = mysqli_prepare($koneksi, "SELECT * FROM transaksi WHERE id_transaksi = ?");
     if ($stmt_h) {
         mysqli_stmt_bind_param($stmt_h, "i", $id_transaksi);
         mysqli_stmt_execute($stmt_h);
@@ -23,7 +23,7 @@ if ($id_raw !== '' && ctype_digit($id_raw)) {
                   FROM detail_transaksi 
                   INNER JOIN produk ON detail_transaksi.id_produk = produk.id_produk 
                   WHERE detail_transaksi.id_transaksi = ?";
-        $stmt_d = mysqli_prepare($conn, $sql_d);
+        $stmt_d = mysqli_prepare($koneksi, $sql_d);
         if ($stmt_d) {
             mysqli_stmt_bind_param($stmt_d, "i", $id_transaksi);
             mysqli_stmt_execute($stmt_d);
@@ -35,7 +35,7 @@ if ($id_raw !== '' && ctype_digit($id_raw)) {
         }
     }
 }
-mysqli_close($conn);
+mysqli_close($koneksi);
 
 include 'includes/header.php';
 ?>
