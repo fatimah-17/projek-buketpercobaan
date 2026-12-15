@@ -26,10 +26,6 @@ $query_produk = mysqli_query($conn, "SELECT * FROM produk ORDER BY kode_paket AS
 
                     <button type="button" class="btn btn-primary btn-sm btn-tambah-item" data-id="<?= (int)$row['id_produk']; ?>"> + Tambah</button>
             </div>
-
-            <div class="produk-media">
-                <img src="images/<?= htmlspecialchars($row['foto']); ?>" alt="<?= htmlspecialchars($row['nama_buket']); ?>">
-            </div>
         </div>
         <?php endwhile; ?>
     </div>
