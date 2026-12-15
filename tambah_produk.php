@@ -34,12 +34,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['simpan'])) {
         }
 
         $sql = "INSERT INTO produk (kode_paket, nama_buket, harga, stok, foto) VALUES (?, ?, ?, ?, ?)";
-        $stmt = mysqli_prepare($conn, $sql);
+        $stmt = mysqli_prepare($koneksi, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, "ssiis", $kode_paket, $nama_buket, $harga, $stok, $nama_foto);
             mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
-            mysqli_close($conn);
+            mysqli_close($koneksi);
             header("Location: produk.php?status=tambah_sukses");
             exit;
         }
@@ -88,6 +88,6 @@ include 'includes/header.php';
 </div>
 
 <?php
-mysqli_close($conn);
+mysqli_close($koneksi);
 include 'includes/footer.php';
 ?>

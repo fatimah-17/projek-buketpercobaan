@@ -5,7 +5,7 @@ cek_login();
 
 $status = isset($_GET['status']) ? $_GET['status'] : '';
 $sql = "SELECT * FROM produk ORDER BY kode_paket ASC";
-$hasil = mysqli_query($conn,$sql);
+$hasil = mysqli_query($koneksi,$sql);
 
 include 'includes/header.php';
 ?>
@@ -77,6 +77,6 @@ include 'includes/header.php';
 
 <?php
 if ($hasil) mysqli_free_result($hasil);
-mysqli_close($conn);
+mysqli_close($koneksi);
 include 'includes/footer.php';
 ?>

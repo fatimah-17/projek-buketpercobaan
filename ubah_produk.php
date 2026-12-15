@@ -48,26 +48,26 @@ if ($_SERVER['REQUEST_METHOD'] === "POST" && isset($_POST['ubah'])) {
         }
 
         $sql = "UPDATE produk SET kode_paket = ?, nama_buket = ?, harga = ?, stok = ?, foto = ? WHERE id_produk = ?";
-        $stmt = mysqli_prepare($conn, $sql);
+        $stmt = mysqli_prepare($koneksi, $sql);
         if ($stmt) {
             mysqli_stmt_bind_param($stmt, "ssiisi", $kode_paket, $nama_buket, $harga, $stok, $nama_foto, $id_produk);
             mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
-            mysqli_close($conn);
+            mysqli_close($koneksi);
             header("Location: produk.php?status=ubah_sukses");
             exit;
         }
     }
 }
 
-$stmt_get = mysqli_prepare($conn, "SELECT * FROM produk WHERE id_produk = ?");
+$stmt_get = mysqli_prepare($koneksi, "SELECT * FROM produk WHERE id_produk = ?");
 mysqli_stmt_bind_param($stmt_get, "i", $id_produk);
 mysqli_stmt_execute($stmt_get);
 $produk = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt_get));
 mysqli_stmt_close($stmt_get);
 
 if (!$produk) {
-    mysqli_close($conn);
+    mysqli_close($koneksi);
     header("Location: produk.php?status=tidak_ditemukan");
     exit;
 }
@@ -116,6 +116,6 @@ include 'includes/header.php';
 </div>
 
 <?php
-mysqli_close($conn);
+mysqli_close($koneksi);
 include 'includes/footer.php';
 ?>
