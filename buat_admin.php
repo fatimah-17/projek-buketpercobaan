@@ -6,7 +6,7 @@ $password     = "admin1234";
 $nama_lengkap = "Administrator AFN";
 
 $sql_cek  = "SELECT id_admin FROM admin WHERE username = ?";
-$stmt_cek = mysqli_prepare($conn, $sql_cek);
+$stmt_cek = mysqli_prepare($koneksi, $sql_cek);
 mysqli_stmt_bind_param($stmt_cek, "s", $username);
 mysqli_stmt_execute($stmt_cek);
 $hasil     = mysqli_stmt_get_result($stmt_cek);
@@ -19,7 +19,7 @@ if ($sudah_ada) {
     $hash = password_hash($password, PASSWORD_DEFAULT);
 
     $sql_ins  = "INSERT INTO admin (username, password, nama_lengkap) VALUES (?, ?, ?)";
-    $stmt_ins = mysqli_prepare($conn, $sql_ins);
+    $stmt_ins = mysqli_prepare($koneksi, $sql_ins);
     mysqli_stmt_bind_param($stmt_ins, "sss", $username, $hash, $nama_lengkap);
 
     if (mysqli_stmt_execute($stmt_ins)) {
@@ -30,5 +30,5 @@ if ($sudah_ada) {
     mysqli_stmt_close($stmt_ins);
 }
 
-mysqli_close($conn);
+mysqli_close($koneksi);
 echo htmlspecialchars($pesan);
