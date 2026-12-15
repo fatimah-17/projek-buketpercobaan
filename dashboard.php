@@ -3,10 +3,10 @@ require_once 'koneksi.php';
 require_once 'includes/functions.php';
 cek_login();
 
-$jml_produk    = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM produk"))['total'];
-$jml_transaksi = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM transaksi"))['total'];
-$pendapatan    = mysqli_fetch_assoc(mysqli_query($conn, "SELECT SUM(total_harga) AS total FROM transaksi"))['total'] ?? 0;
-mysqli_close($conn);
+$jml_produk    = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM produk"))['total'];
+$jml_transaksi = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM transaksi"))['total'];
+$pendapatan    = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT SUM(total_harga) AS total FROM transaksi"))['total'] ?? 0;
+mysqli_close($koneksi);
 
 include 'includes/header.php';
 ?>

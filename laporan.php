@@ -4,7 +4,7 @@ require_once 'includes/functions.php';
 cek_login();
 
 $sql    = "SELECT * FROM transaksi ORDER BY id_transaksi DESC";
-$result = mysqli_query($conn, $sql);
+$result = mysqli_query($koneksi, $sql);
 
 include 'includes/header.php';
 ?>
@@ -56,6 +56,6 @@ include 'includes/header.php';
 
 <?php
 if ($result) mysqli_free_result($result);
-mysqli_close($conn);
+mysqli_close($koneksi);
 include 'includes/footer.php';
 ?>

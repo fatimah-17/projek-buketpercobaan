@@ -17,7 +17,7 @@ if ($username === "" || $password === "") {
 }
 
 $sql  = "SELECT id_admin, username, password, nama_lengkap FROM admin WHERE username = ?";
-$stmt = mysqli_prepare($conn, $sql);
+$stmt = mysqli_prepare($koneksi, $sql);
 $user = null;
 
 if ($stmt) {
@@ -27,7 +27,7 @@ if ($stmt) {
     $user  = mysqli_fetch_assoc($hasil);
     mysqli_stmt_close($stmt);
 }
-mysqli_close($conn);
+mysqli_close($koneksi);
 
 if ($user && password_verify($password, $user["password"])) {
     session_regenerate_id(true);

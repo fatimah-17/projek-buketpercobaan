@@ -2,7 +2,7 @@
 require_once 'koneksi.php';
 include 'includes/header.php';
 
-$query_produk = mysqli_query($conn, "SELECT * FROM produk ORDER BY kode_paket ASC");
+$query_produk = mysqli_query($koneksi, "SELECT * FROM produk ORDER BY kode_paket ASC");
 ?>
 
 <div class="header-title">
@@ -44,6 +44,6 @@ $query_produk = mysqli_query($conn, "SELECT * FROM produk ORDER BY kode_paket AS
 
 <?php
 mysqli_free_result($query_produk);
-mysqli_close($conn);
+mysqli_close($koneksi);
 include 'includes/footer.php';
 ?>
