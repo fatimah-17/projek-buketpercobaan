@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['simpan'])) {
     $stok_raw = isset($_POST['stok']) ? trim($_POST['stok']) : '';
 
     if (empty($kode_paket)) {
-        $errors[] = "Kode paket tidak boleh kosong.;"
+        $errors[] = "Kode paket tidak boleh kosong.";
     }
     if (empty($nama_buket)) {
         $errors[] = "Nama buket tidak boleh kosong.";
@@ -30,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['simpan'])) {
         $nama_foto = 'no-image.svg';
 
         if (!empty($_FILES['foto']['name'])) {
-            $ext pathinfo($_FILES['foto']['name'], PATHINFO_EXENTENSION);
+            $ext = pathinfo($_FILES['foto']['name'], PATHINFO_EXENTENSION);
         }
 
         $sql = "INSERT INTO produk (kode_paket, nama_buket, harga, stok, foto) VALUES (?, ?, ?, ?, ?)";

@@ -56,7 +56,7 @@ include 'includes/header.php';
                        <td><?= rupiah($row['harga']); ?></td>
                        <td><?= (int)$row['stok']; ?></td>
                        <td>
-                        <a href="ubah_prooduk.php?id=<?= (int)$row['id_produk']; ?>" class="btn btn-warning btn-sm">Ubah</a>
+                        <a href="ubah_produk.php?id=<?= (int)$row['id_produk']; ?>" class="btn btn-warning btn-sm">Ubah</a>
 
                         <form action="hapus_produk" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus <?= htmlspecialchars($row['kode_paket']); ?> - <?= htmlspecialchars($row['nama_buket']); ?>?');">
                             <input type="hidden" name="id" value="<?= (int)$row['id_produk']; ?>">
@@ -69,6 +69,7 @@ include 'includes/header.php';
                 <tr>
                     <td colspan="7" class="text-center text-sub">Belum ada data paket buket.</td>
                 </tr>
+            <?php endif; ?>
             </tbody>
         </table>
     </div>
