@@ -1,3 +1,6 @@
+// =========================================================
+// 1. FUNGSI PEMBANTU (FUNCTION & RETURN)
+// =========================================================
 function formatRupiah(angka) {
     return "Rp " + Number(angka).toLocaleString("id-ID");
 }
@@ -26,11 +29,12 @@ function hitungTotalKatalog() {
     }
 }
 
-
+// =========================================================
+// 2. HALAMAN KATALOG (index.php) - EVENT CLICK & SUBMIT
+// =========================================================
 const formKatalog = document.getElementById("formKatalog");
 
 if (formKatalog) {
-    // Event click untuk semua tombol "+ Tambah"
     const tombolTambahList = document.querySelectorAll(".btn-tambah-item");
     tombolTambahList.forEach(function (tombol) {
         tombol.addEventListener("click", function () {
@@ -58,7 +62,6 @@ if (formKatalog) {
         });
     });
 
-    // Event click untuk tombol "Reset"
     const tombolReset = document.getElementById("btnResetPesanan");
     if (tombolReset) {
         tombolReset.addEventListener("click", function () {
@@ -77,7 +80,6 @@ if (formKatalog) {
         });
     }
 
-    // Validasi saat form katalog dikirim (tombol "Pesan")
     formKatalog.addEventListener("submit", function (event) {
         let totalItem = 0;
         const semuaInputQty = document.querySelectorAll(".input-qty");
@@ -92,7 +94,9 @@ if (formKatalog) {
     });
 }
 
-
+// =========================================================
+// 3. HALAMAN CHECKOUT (checkout.php) - VALIDASI INPUT
+// =========================================================
 const formCheckout = document.getElementById("formCheckout");
 
 if (formCheckout) {
@@ -134,7 +138,9 @@ if (formCheckout) {
     });
 }
 
-
+// =========================================================
+// 4. HALAMAN LOGIN (login.php) - VALIDASI INPUT
+// =========================================================
 const formLogin = document.getElementById("formLogin");
 
 if (formLogin) {
@@ -149,6 +155,9 @@ if (formLogin) {
     });
 }
 
+// =========================================================
+// 5. HALAMAN PRODUK (tambah_produk.php & ubah_produk.php)
+// =========================================================
 const formProduk = document.getElementById("formProduk");
 
 if (formProduk) {
@@ -170,6 +179,9 @@ if (formProduk) {
     });
 }
 
+// =========================================================
+// 6. HALAMAN NOTA / DETAIL TRANSAKSI (detail_transaksi.php)
+// =========================================================
 const tombolCetak = document.getElementById("btnCetakStruk");
 
 if (tombolCetak) {
