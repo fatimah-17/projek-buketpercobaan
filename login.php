@@ -1,5 +1,6 @@
 <?php
 require_once 'includes/functions.php';
+
 if (isset($_SESSION['id_user'])) {
     header("Location: dashboard.php");
     exit;
