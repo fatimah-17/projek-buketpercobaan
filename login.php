@@ -1,43 +1,32 @@
 <?php
+require_once 'koneksi.php';
 require_once 'includes/functions.php';
-if (isset($_SESSION['id_admin'])) {
-    header("Location: dashboard.php");
-    exit;
-}
+cek_login();
 
-$error  = isset($_SESSION["login_error"]) ? $_SESSION["login_error"] : "";
-unset($_SESSION["login_error"]);
-$status = isset($_GET["status"]) ? $_GET["status"] : "";
+$jml_produk    = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM produk"))['total'];
+$jml_transaksi = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM transaksi"))['total'];
+$pendapatan    = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT SUM(total_harga) AS total FROM transaksi"))['total'] ?? 0;
+mysqli_close($koneksi);
 
 include 'includes/header.php';
 ?>
 
-<div class="login-wrapper">
-    <div class="card">
-        <div class="header-title">
-            <h1>Login Admin</h1>
-            <p>Buket Bunga AFN</p>
-        </div>
+<div class="card">
+    <h2>Selamat Datang, <?= htmlspecialchars($_SESSION['nama_lengkap']); ?>!</h2>
+    <p style="color: #666; margin-top: 5px;">Kelola katalog buket dan pantau pesanan masuk dari halaman ini.</p>
+</div>
 
-        <?php if ($error !== ""): ?>
-            <div class="alert alert-danger"><?= htmlspecialchars($error); ?></div>
-        <?php elseif ($status === "logout"): ?>
-            <div class="alert alert-success">Anda berhasil logout.</div>
-        <?php elseif ($status === "harus_login"): ?>
-            <div class="alert alert-danger">Silakan login terlebih dahulu.</div>
-        <?php endif; ?>
-
-        <form action="authentication.php" method="POST" onsubmit="return validasiLogin()">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" name="username" id="username" class="form-control" maxlength="50" autofocus>
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" name="password" id="password" class="form-control" maxlength="100">
-            </div>
-            <button type="submit" name="login" class="btn btn-primary" style="width: 100%;">Login</button>
-        </form>
+<div class="katalog-grid">
+    <div class="card" style="text-align: center;">
+        <h3>Total Paket Buket</h3>
+        <p style="font-size: 2rem; font-weight: bold; color: #d65a7e; margin: 10px 0;"><?= (int)$jml_produk; ?></p>
+        <a href="produk.php" class="btn btn-primary btn-sm">Kelola Data Buket</a>
+    </div>
+    <div class="card" style="text-align: center;">
+        <h3>Total Pesanan Masuk</h3>
+        <p style="font-size: 2rem; font-weight: bold; color: #28a745; margin: 10px 0;"><?= (int)$jml_transaksi; ?></p>
+        <p style="font-size: 0.9rem; color: #555; margin-bottom: 10px;">Total Omzet: <strong><?= rupiah($pendapatan); ?></strong></p>
+        <a href="laporan.php" class="btn btn-success btn-sm">Lihat Riwayat Transaksi</a>
     </div>
 </div>
 
