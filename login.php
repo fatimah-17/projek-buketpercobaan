@@ -1,5 +1,4 @@
 <?php
-require_once 'koneksi.php';
 require_once 'includes/functions.php';
 if (isset($_SESSION['id_user'])) {
     header("Location: dashboard.php");
@@ -10,22 +9,27 @@ $error = $_GET['error'] ?? '';
 include 'includes/header.php';
 ?>
 
-<div class="card">
-    <h2>Selamat Datang, <?= htmlspecialchars($_SESSION['nama_lengkap']); ?>!</h2>
-    <p style="color: #666; margin-top: 5px;">Kelola katalog buket dan pantau pesanan masuk dari halaman ini.</p>
-</div>
+<div class="card card-md">
+    <h2>Login Pengelola AFN</h2>
+    <p class="text-muted mb-2">Masuk sebagai <strong>Owner</strong> atau <strong>Admin</strong>.</p>
 
-<div class="katalog-grid">
-    <div class="card" style="text-align: center;">
-        <h3>Total Paket Buket</h3>
-        <p style="font-size: 2rem; font-weight: bold; color: #d65a7e; margin: 10px 0;"><?= (int)$jml_produk; ?></p>
-        <a href="produk.php" class="btn btn-primary btn-sm">Kelola Data Buket</a>
-    </div>
-    <div class="card" style="text-align: center;">
-        <h3>Total Pesanan Masuk</h3>
-        <p style="font-size: 2rem; font-weight: bold; color: #28a745; margin: 10px 0;"><?= (int)$jml_transaksi; ?></p>
-        <p style="font-size: 0.9rem; color: #555; margin-bottom: 10px;">Total Omzet: <strong><?= rupiah($pendapatan); ?></strong></p>
-        <a href="laporan.php" class="btn btn-success btn-sm">Lihat Riwayat Transaksi</a>
-    </div>
+    <?php if ($error === 'kosong'): ?>
+        <div class="alert alert-danger">Username dan Password wajib diisi!</div>
+    <?php elseif ($error === 'gagal'): ?>
+        <div class="alert alert-danger">Username atau Password salah!</div>
+    <?php endif; ?>
+
+    <form action="authentication.php" method="POST" id="formLogin">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" name="username" id="username" class="form-control" placeholder="Masukkan username">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" class="form-control" placeholder="Masukkan password">
+        </div>
+        <button type="submit" name="login" class="btn btn-primary w-full">Login</button>
+    </form>
+</div>
 
 <?php include 'includes/footer.php'; ?>
