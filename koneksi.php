@@ -1,19 +1,12 @@
 <?php
-mysqli_report(MYSQLI_REPORT_OFF);
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "db_afn";
 
-$host     = "localhost";
-$username = "root";
-$password = "";
-$database = "db_afn";
+$conn = mysqli_connect($host, $user, $pass, $db);
 
-$koneksi = mysqli_connect($host, $username, $password, $database);
-
-
-if (!$koneksi) {
-    die("Koneksi gagal: " . htmlspecialchars(mysqli_connect_error()));
-} else {
-    echo "Koneksi berhasil ke database form_pendaftaran";
+if (!$conn) {
+    die("Koneksi database gagal: " . mysqli_connect_error());
 }
-
-mysqli_set_charset($koneksi, "utf8mb4");
 ?>

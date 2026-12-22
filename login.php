@@ -1,12 +1,13 @@
 <?php
 require_once 'koneksi.php';
 require_once 'includes/functions.php';
+
 cek_login();
 
-$jml_produk    = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM produk"))['total'];
-$jml_transaksi = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM transaksi"))['total'];
-$pendapatan    = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT SUM(total_harga) AS total FROM transaksi"))['total'] ?? 0;
-mysqli_close($koneksi);
+$jml_produk    = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM produk"))['total'];
+$jml_transaksi = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) AS total FROM transaksi"))['total'];
+$pendapatan    = mysqli_fetch_assoc(mysqli_query($conn, "SELECT SUM(total_harga) AS total FROM transaksi"))['total'] ?? 0;
+mysqli_close($conn);
 
 include 'includes/header.php';
 ?>
@@ -28,6 +29,5 @@ include 'includes/header.php';
         <p style="font-size: 0.9rem; color: #555; margin-bottom: 10px;">Total Omzet: <strong><?= rupiah($pendapatan); ?></strong></p>
         <a href="laporan.php" class="btn btn-success btn-sm">Lihat Riwayat Transaksi</a>
     </div>
-</div>
 
 <?php include 'includes/footer.php'; ?>

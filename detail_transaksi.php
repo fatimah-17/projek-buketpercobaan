@@ -9,7 +9,12 @@ $items     = [];
 if ($id_raw !== '' && ctype_digit($id_raw)) {
     $id_transaksi = (int) $id_raw;
 
-    $stmt_h = mysqli_prepare($koneksi, "SELECT * FROM transaksi WHERE id_transaksi = ?");
+    // INNER JOIN transaksi dengan tabel pelanggan
+    $sql_h = "SELECT transaksi.*, pelanggan.nama_lengkap, pelanggan.no_hp, pelanggan.alamat 
+              FROM transaksi 
+              INNER JOIN pelanggan ON transaksi.id_pelanggan = pelanggan.id_pelanggan 
+              WHERE transaksi.id_transaksi = ?";
+    $stmt_h = mysqli_prepare($conn, $sql_h);
     if ($stmt_h) {
         mysqli_stmt_bind_param($stmt_h, "i", $id_transaksi);
         mysqli_stmt_execute($stmt_h);
@@ -19,11 +24,12 @@ if ($id_raw !== '' && ctype_digit($id_raw)) {
     }
 
     if ($transaksi) {
+        // INNER JOIN detail_transaksi dengan tabel produk
         $sql_d = "SELECT detail_transaksi.*, produk.kode_paket, produk.nama_buket, produk.harga 
                   FROM detail_transaksi 
                   INNER JOIN produk ON detail_transaksi.id_produk = produk.id_produk 
                   WHERE detail_transaksi.id_transaksi = ?";
-        $stmt_d = mysqli_prepare($koneksi, $sql_d);
+        $stmt_d = mysqli_prepare($conn, $sql_d);
         if ($stmt_d) {
             mysqli_stmt_bind_param($stmt_d, "i", $id_transaksi);
             mysqli_stmt_execute($stmt_d);
@@ -35,7 +41,7 @@ if ($id_raw !== '' && ctype_digit($id_raw)) {
         }
     }
 }
-mysqli_close($koneksi);
+mysqli_close($conn);
 
 include 'includes/header.php';
 ?>
@@ -113,7 +119,7 @@ include 'includes/header.php';
         </div>
 
         <div class="no-print flex-between mt-4">
-            <?php if (isset($_SESSION['id_admin'])): ?>
+            <?php if (isset($_SESSION['id_user'])): ?>
                 <a href="laporan.php" class="btn btn-secondary">Kembali ke Riwayat Transaksi</a>
             <?php else: ?>
                 <a href="index.php" class="btn btn-secondary">Pesan Lagi</a>
