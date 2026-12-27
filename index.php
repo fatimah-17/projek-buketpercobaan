@@ -3,6 +3,10 @@ require_once 'koneksi.php';
 require_once 'includes/functions.php';
 include 'includes/header.php';
 
+?>
+<link rel="stylesheet" href="style.css">
+<?php
+
 $query_produk = mysqli_query($conn, "SELECT * FROM produk ORDER BY kode_paket ASC");
 ?>
 
